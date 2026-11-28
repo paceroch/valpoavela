@@ -1749,6 +1749,12 @@ textarea:focus {
   .hero .grad {
     font-size: min(var(--section-title-size), max(48px, 8.89svh));
   }
+  .wind-map {
+    height: calc(clamp(340px, 52vw, 540px) * 0.9);
+  }
+  .wind > .fine {
+    font-size: 14px;
+  }
   #actividades .track {
     --activity-card-scale: 0.8;
     --activity-card-text-increase: 3px;
