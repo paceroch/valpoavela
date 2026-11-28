@@ -507,6 +507,9 @@ h3 {
   line-height: 1.1;
   letter-spacing: -0.03em;
 }
+.hl-raquero-title-desktop {
+  display: none;
+}
 .hl-text p {
   margin-top: 10px;
   font-size: clamp(16px, 1.5vw, 19px);
@@ -1371,6 +1374,40 @@ article.activity-content {
     width: 50%;
   }
 }
+@media (min-width: 861px) {
+  article.activity-content {
+    display: grid;
+    grid-template-columns: min(39%, 400px) minmax(0, 1fr);
+    align-items: center;
+    gap: 28px clamp(24px, 3.5vw, 36px);
+  }
+  article.activity-content > header {
+    grid-area: 1 / 2;
+    justify-self: start;
+  }
+  .activity-content h1 {
+    font-size: clamp(48px, 6.6vw, 72px);
+  }
+  .activity-title-line {
+    display: block;
+  }
+  .activity-layout {
+    display: contents;
+  }
+  .activity-photo {
+    grid-area: 1 / 1;
+    float: none;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    margin: 0;
+  }
+  .activity-photo-raquero {
+    object-position: center 77%;
+  }
+  .activity-description {
+    grid-column: 1 / -1;
+  }
+}
 
 /* 12. PREGUNTAS FRECUENTES */
 .faq {
@@ -1566,6 +1603,12 @@ textarea:focus {
   .hl-title-charter-start {
     display: block;
     white-space: nowrap;
+  }
+  .hl-raquero-title-desktop {
+    display: block;
+  }
+  .hl-raquero-title-mobile {
+    display: none;
   }
   .hl-text > p {
     width: min(100%, calc(30vw - var(--track-inset) - var(--text-inset)));
