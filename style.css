@@ -2024,6 +2024,7 @@ textarea:focus {
   }
   :root {
     --nav-h: 72px;
+    --mobile-action-size: 44px;
   }
   .nav-brand img {
     height: 50.6px;
@@ -2038,6 +2039,37 @@ textarea:focus {
     width: 28px;
     height: 28px;
     padding: 6px;
+  }
+  .activity-contact {
+    flex-wrap: nowrap;
+    gap: 8px;
+  }
+  .activity-contact > .pill {
+    min-width: 0;
+    min-height: var(--mobile-action-size);
+    padding: 4px 10px;
+    font-size: 15px;
+    text-align: center;
+  }
+  .activity-history {
+    flex: none;
+    gap: 6px;
+  }
+  .activity-history .activity-modal-step {
+    flex-basis: var(--mobile-action-size);
+  }
+  .back-to-top,
+  .activity-history .activity-modal-step {
+    width: var(--mobile-action-size);
+    height: var(--mobile-action-size);
+  }
+  .back-to-top {
+    right: 24px;
+  }
+  .back-to-top svg,
+  .activity-history .activity-modal-step svg {
+    width: 18px;
+    height: 18px;
   }
   .fcard:not(.fcard-dark) .fcard-body {
     padding: 18.04px 18.04px 11.48px;
@@ -2120,6 +2152,11 @@ textarea:focus {
     align-items: flex-start;
     flex-direction: column;
     gap: 18px;
+  }
+}
+@media (max-width: 360px) {
+  .activity-contact {
+    margin-inline-end: -20px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
