@@ -7,14 +7,14 @@
   var navigation = performance.getEntriesByType("navigation")[0];
   var isReload = navigation ? navigation.type === "reload"
     : performance.navigation && performance.navigation.type === 1;
+  var isHistoryTraversal = navigation ? navigation.type === "back_forward"
+    : performance.navigation && performance.navigation.type === 2;
   var isActivityPage = document.body.classList.contains("activity-page");
   function scrollToPageStart() {
     window.scrollTo({ top: 0, left: 0, behavior: "instant" });
   }
   if (isActivityPage) {
     if ("scrollRestoration" in history) history.scrollRestoration = "manual";
-    var isHistoryTraversal = navigation ? navigation.type === "back_forward"
-      : performance.navigation && performance.navigation.type === 2;
     window.addEventListener("pageshow", function (event) {
       if (event.persisted || isHistoryTraversal) scrollToPageStart();
     });
@@ -706,10 +706,100 @@
   }
 
   // ---------------------------------------------------------- historial de las fichas
+  function isSameTabClick(event) {
+    return !event.defaultPrevented && event.button === 0 &&
+      !event.ctrlKey && !event.metaKey && !event.altKey && !event.shiftKey;
+  }
+
+  var activityNavigationKey = "valpoavela:activity-navigation";
+  var activityClose = $("[data-activity-close]");
+  var homeTracks = $$("#hlTrack, #actividades .track");
+  var stepsFromHome = (history.state && history.state.activitySteps) || 0;
+
+  if (activityClose && !stepsFromHome && !isReload && !isHistoryTraversal) {
+    try {
+      var incomingActivity = JSON.parse(sessionStorage.getItem(activityNavigationKey));
+      sessionStorage.removeItem(activityNavigationKey);
+      var previousPage = document.referrer && new URL(document.referrer);
+      if (incomingActivity && previousPage && previousPage.origin === location.origin &&
+          incomingActivity.from === previousPage.pathname && incomingActivity.to === location.pathname &&
+          incomingActivity.steps < history.length) {
+        stepsFromHome = incomingActivity.steps;
+        history.replaceState(Object.assign({}, history.state, { activitySteps: stepsFromHome }), "");
+      }
+    } catch (error) {
+      // La X conserva el enlace a Actividades si el almacenamiento está deshabilitado.
+    }
+  }
+
+  if (activityClose) {
+    activityClose.addEventListener("click", function (event) {
+      if (!isSameTabClick(event) || !stepsFromHome) return;
+      event.preventDefault();
+      history.go(-stepsFromHome);
+    });
+
+    window.addEventListener("hashchange", function () {
+      if (!stepsFromHome) return;
+      var savedSteps = history.state && history.state.activitySteps;
+      if (savedSteps) {
+        stepsFromHome = savedSteps;
+      } else {
+        stepsFromHome++;
+        history.replaceState(Object.assign({}, history.state, { activitySteps: stepsFromHome }), "");
+      }
+    });
+  }
+
+  if (homeTracks.length) {
+    window.addEventListener("pageshow", function (event) {
+      var position = history.state && history.state.activityHomePosition;
+      if (!position || (!event.persisted && !isHistoryTraversal)) return;
+      var state = Object.assign({}, history.state);
+      delete state.activityHomePosition;
+      history.replaceState(state, "");
+      requestAnimationFrame(function () {
+        homeTracks.forEach(function (track, index) {
+          track.scrollTo({ left: position.tracks[index], behavior: "instant" });
+        });
+        window.scrollTo({ top: position.top, behavior: "instant" });
+      });
+    });
+  }
+
+  if (activityClose || homeTracks.length) {
+    document.addEventListener("click", function (event) {
+      if (!isSameTabClick(event)) return;
+      var link = event.target.closest(
+        "a.fcard-details, #hlTrack a.arrow-link, .activity-related a, [data-activity-next]"
+      );
+      if (!link || link.origin !== location.origin || (link.target && link.target !== "_self")) return;
+      if (activityClose && !stepsFromHome) return;
+
+      if (!activityClose) {
+        var position = {
+          top: window.scrollY,
+          tracks: homeTracks.map(function (track) { return track.scrollLeft; })
+        };
+        history.replaceState(Object.assign({}, history.state, { activityHomePosition: position }), "");
+      }
+
+      try {
+        sessionStorage.setItem(activityNavigationKey, JSON.stringify({
+          from: location.pathname,
+          to: link.pathname,
+          steps: stepsFromHome + 1
+        }));
+      } catch (error) {
+        // Los enlaces siguen funcionando sin almacenamiento de sesión.
+      }
+    });
+  }
+
   var activityBack = $("[data-activity-back]");
   if (activityBack) {
     activityBack.addEventListener("click", function (event) {
-      if (event.button !== 0 || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+      if (!isSameTabClick(event)) return;
       if (!document.referrer ||
           new URL(document.referrer).origin !== location.origin) return;
       var canGoBack = window.navigation ? window.navigation.canGoBack : history.length > 1;

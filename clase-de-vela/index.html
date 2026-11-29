@@ -38,7 +38,7 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="/style.css?v=20261128-activity-photos" />
+    <link rel="stylesheet" href="/style.css?v=20261129-activity-close-inset" />
     <link rel="icon" type="image/png" href="/fotos/favicon.png" />
     <link rel="apple-touch-icon" href="/fotos/apple-touch-icon.png" />
     <script type="application/ld+json">
@@ -180,6 +180,11 @@
             <span class="activity-title-line">de vela</span>
             <span class="activity-title-line">en raquero</span>
           </h1>
+          <a class="activity-close" href="/#actividades" data-activity-close aria-label="Cerrar actividad">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m6 6 12 12M18 6 6 18" />
+            </svg>
+          </a>
         </header>
         <div class="activity-layout">
           <img class="activity-photo activity-photo-raquero" src="/fotos/practicando-1.webp" alt="Alumnos con chalecos salvavidas practicando vela en un raquero"
@@ -232,10 +237,15 @@
             </p>
             <div class="activity-contact">
               <a class="pill" href="/?actividad=raquero#contacto">Consultar disponibilidad</a>
-              <div class="activity-history" role="group" aria-label="Historial de navegación">
+              <div class="activity-history" role="group" aria-label="Navegar entre actividades">
                 <a class="activity-modal-step" href="/#actividades" data-activity-back aria-label="Atrás">
                   <svg viewBox="0 0 24 24" aria-hidden="true">
                     <path d="m14.5 6-6 6 6 6" />
+                  </svg>
+                </a>
+                <a class="activity-modal-step" href="/vela-inclusiva-hansa/" data-activity-next aria-label="Actividad siguiente">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="m9.5 6 6 6-6 6" />
                   </svg>
                 </a>
               </div>
@@ -384,6 +394,6 @@
       </svg>
     </a>
 
-    <script src="/script.js?v=20261125-header"></script>
+    <script src="/script.js?v=20261129-activity-navigation"></script>
   </body>
 </html>

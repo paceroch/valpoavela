@@ -38,7 +38,7 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="/style.css?v=20261128-activity-photos" />
+    <link rel="stylesheet" href="/style.css?v=20261129-activity-close-inset" />
     <link rel="icon" type="image/png" href="/fotos/favicon.png" />
     <link rel="apple-touch-icon" href="/fotos/apple-touch-icon.png" />
     <script type="application/ld+json">
@@ -180,6 +180,11 @@
             <span class="activity-title-line">para navegantes</span>
             <span class="activity-title-line">con licencia</span>
           </h1>
+          <a class="activity-close" href="/#actividades" data-activity-close aria-label="Cerrar actividad">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m6 6 12 12M18 6 6 18" />
+            </svg>
+          </a>
         </header>
         <div class="activity-layout">
           <img class="activity-photo" src="/fotos/practica-asistida.webp" alt="Dos navegantes con chalecos salvavidas a bordo de un velero"
@@ -202,10 +207,15 @@
             <p>Cuéntanos tu nivel y qué quieres practicar, y coordinamos contigo la sesión, la embarcación, la fecha y el valor.</p>
             <div class="activity-contact">
               <a class="pill" href="/?actividad=practica#contacto">Consultar disponibilidad</a>
-              <div class="activity-history" role="group" aria-label="Historial de navegación">
+              <div class="activity-history" role="group" aria-label="Navegar entre actividades">
                 <a class="activity-modal-step" href="/#actividades" data-activity-back aria-label="Atrás">
                   <svg viewBox="0 0 24 24" aria-hidden="true">
                     <path d="m14.5 6-6 6 6 6" />
+                  </svg>
+                </a>
+                <a class="activity-modal-step" href="/paseo-en-velero/" data-activity-next aria-label="Actividad siguiente">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="m9.5 6 6 6-6 6" />
                   </svg>
                 </a>
               </div>
@@ -343,6 +353,6 @@
       </svg>
     </a>
 
-    <script src="/script.js?v=20261125-header"></script>
+    <script src="/script.js?v=20261129-activity-navigation"></script>
   </body>
 </html>

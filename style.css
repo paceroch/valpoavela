@@ -175,6 +175,14 @@ h3 {
 .activity-page .nav {
   background: #000;
 }
+.activity-page {
+  --activity-safe-top: env(safe-area-inset-top, 0px);
+  --activity-nav-height: calc(var(--nav-h) + var(--activity-safe-top));
+}
+.activity-page .nav {
+  height: var(--activity-nav-height);
+  padding-block-start: var(--activity-safe-top);
+}
 .nav-in {
   height: 100%;
   width: min(100% - 2 * var(--pad), 1024px);
@@ -256,6 +264,9 @@ h3 {
 }
 .drawer[hidden] {
   display: none;
+}
+.activity-page .drawer {
+  top: var(--activity-nav-height);
 }
 .drawer a {
   color: #fff;
@@ -1340,11 +1351,37 @@ h3 {
   overflow-wrap: break-word;
 }
 .activity-page main {
-  padding-top: var(--nav-h);
+  padding-top: var(--activity-nav-height);
   color: #000;
 }
 article.activity-content {
   padding-block-start: var(--pad);
+}
+.activity-close {
+  position: fixed;
+  z-index: 58;
+  top: calc(var(--activity-nav-height) + 7px);
+  right: calc(7px + env(safe-area-inset-right, 0px));
+  display: grid;
+  place-items: start end;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  color: #fff;
+}
+.activity-close svg {
+  width: 34px;
+  height: 34px;
+  padding: 7px;
+  border-radius: 50%;
+  background: var(--blue);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+.activity-close:hover svg {
+  background: var(--blue-h);
 }
 .activity-content h1,
 .activity-page #actividad-faq {
@@ -1996,6 +2033,11 @@ textarea:focus {
   }
   .nav-toggle {
     display: block;
+  }
+  .activity-close svg {
+    width: 28px;
+    height: 28px;
+    padding: 6px;
   }
   .fcard:not(.fcard-dark) .fcard-body {
     padding: 18.04px 18.04px 11.48px;
