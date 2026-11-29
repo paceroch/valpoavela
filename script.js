@@ -55,20 +55,47 @@
 
   // ---------------------------------------------------------- video de portada
   var heroVideo = $(".hero-video");
-  if (heroVideo && reduceMotion) {
-    heroVideo.pause();
-    heroVideo.removeAttribute("autoplay");
-  } else if (heroVideo && "IntersectionObserver" in window) {
-    heroVideo.removeAttribute("autoplay");
-    new IntersectionObserver(function (entries) {
-      if (entries[0].isIntersecting) {
-        heroVideo.play().catch(function () {
-          // El navegador puede bloquear la reproducción automática.
-        });
-      } else {
-        heroVideo.pause();
-      }
-    }).observe(heroVideo);
+  if (heroVideo) {
+    var heroMedia = heroVideo.parentElement;
+    var mobileVideo = window.matchMedia(
+      "(max-width: 860px), (hover: none) and (pointer: coarse)"
+    );
+
+    heroVideo.addEventListener("playing", function () {
+      heroMedia.classList.add("is-playing");
+    });
+    heroVideo.addEventListener("pause", function () {
+      heroMedia.classList.remove("is-playing");
+    });
+
+    function playHeroVideo() {
+      heroVideo.muted = true;
+      heroVideo.play().catch(function () {
+        // La imagen de portada cubre el video si el navegador bloquea el inicio.
+      });
+    }
+
+    heroMedia.classList.toggle(
+      "is-playing", !heroVideo.paused && heroVideo.readyState >= 3
+    );
+    if (reduceMotion) {
+      heroVideo.pause();
+      heroVideo.removeAttribute("autoplay");
+    } else if (mobileVideo.matches) {
+      playHeroVideo();
+      document.addEventListener("visibilitychange", function () {
+        if (!document.hidden && heroVideo.paused) playHeroVideo();
+      });
+    } else if ("IntersectionObserver" in window) {
+      heroVideo.removeAttribute("autoplay");
+      new IntersectionObserver(function (entries) {
+        if (entries[0].isIntersecting) {
+          playHeroVideo();
+        } else {
+          heroVideo.pause();
+        }
+      }).observe(heroVideo);
+    }
   }
 
   // ---------------------------------------------------------- navegación

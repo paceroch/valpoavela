@@ -20,6 +20,7 @@
       content="width=device-width, initial-scale=1, viewport-fit=cover"
     />
     <script>
+      document.documentElement.classList.add("js");
       if (location.hash === "#contacto") {
         const root = document.documentElement;
         root.style.scrollBehavior = "auto";
@@ -50,7 +51,7 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="style.css?v=20261129-activity-photo-link" />
+    <link rel="stylesheet" href="style.css?v=20261129-hero-video" />
     <title>Valpo a Vela | Clases de vela y paseos en Valparaíso</title>
     <link rel="canonical" href="https://valpoavela.cl/" />
     <meta
@@ -190,7 +191,9 @@
             loop
             muted
             playsinline
-            preload="metadata"
+            disablepictureinpicture
+            disableremoteplayback
+            preload="auto"
             poster="fotos/portada.webp"
             aria-hidden="true"
           >
@@ -209,14 +212,12 @@
             La experiencia es tuya.
           </p>
           <p class="lede center rv">
-            En Valpo a Vela tú eliges la derrota. Durante la navegación puedes
-            asumir el rol de capitán, aprender a leer el viento y el oleaje de
-            la bahía, a trimar las velas cazando y lascando escotas y a gobernar
-            el velero con la guía de nuestro patrón. Si prefieres contemplar,
-            deja el timón en nuestras manos y disfruta del paisaje. Priorizamos
-            siempre una navegación segura, con tripulación experimentada y
-            chalecos salvavidas para todos, siguiendo un estricto protocolo de
-            navegación acorde a la normativa náutica vigente.
+            En Valpo a Vela tú eliges la derrota: puedes tomar el timón y
+            aprender a leer el viento, trimar las velas y gobernar el velero con
+            la guía de nuestro Patrón, o simplemente relajarte y disfrutar del
+            paisaje. Navegamos con tripulación experimentada, siguiendo un
+            estricto protocolo de seguridad, acorde a la normativa náutica
+            vigente.
           </p>
         </section>
         <div
@@ -1461,6 +1462,6 @@
       </svg>
     </a>
 
-    <script src="script.js?v=20261126-carousel"></script>
+    <script src="script.js?v=20261129-hero-video"></script>
   </body>
 </html>

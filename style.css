@@ -433,6 +433,14 @@ h3 {
   object-fit: cover;
   object-position: center center;
 }
+@media (max-width: 860px), (hover: none) and (pointer: coarse) {
+  .js .hero-media:not(.is-playing)::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: #000 url("fotos/portada.webp") center / cover no-repeat;
+  }
+}
 
 /* 6. DESTACADOS (carrusel) */
 .highlights {
@@ -2091,7 +2099,7 @@ textarea:focus {
     opacity: 1;
     transition: none;
   }
-  .hero {
+  .hero-media {
     background-image: url("fotos/portada.webp");
     background-position: center;
     background-size: cover;
