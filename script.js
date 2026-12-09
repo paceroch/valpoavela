@@ -406,7 +406,7 @@
     });
     var heroIndex = 0;
     var heroPlay = $("#heroPlay");
-    var heroPlaying = !reduceMotion && !window.matchMedia("(max-width: 860px), (pointer: coarse)").matches;
+    var heroPlaying = !reduceMotion;
     var heroVisible = !("IntersectionObserver" in window);
     var heroTimer = null;
     var heroTime = 6000;

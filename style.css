@@ -378,7 +378,7 @@ h3 {
   overscroll-behavior-x: contain;
   scroll-snap-type: x mandatory;
   scrollbar-width: none;
-  touch-action: pan-y pinch-zoom;
+  touch-action: pan-x pan-y pinch-zoom;
 }
 .hero-track::-webkit-scrollbar { display: none; }
 .hero-track { scroll-behavior: auto; }
