@@ -369,6 +369,54 @@ h3 {
   background: #000;
   color: #f5f5f7;
 }
+.hero-track {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  touch-action: pan-y pinch-zoom;
+}
+.hero-track::-webkit-scrollbar { display: none; }
+.hero-track { scroll-behavior: auto; }
+.hero-slide {
+  position: relative;
+  flex: 0 0 100%;
+  width: 100%;
+  height: 100%;
+  min-height: 100%;
+  padding: calc(var(--nav-h) + clamp(48px, 8svh, 96px)) var(--pad)
+    clamp(48px, 8svh, 96px);
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  overflow: hidden;
+}
+.hero-slide-bg {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+}
+.hero-controls {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  bottom: clamp(16px, 3vh, 28px);
+  margin: 0;
+  transform: translateX(-50%);
+}
+.hero-track:focus-visible,
+#heroPlay:focus-visible,
+#heroDots .hl-dot:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+}
 .hero::before {
   content: "";
   position: absolute;
@@ -416,6 +464,14 @@ h3 {
   justify-content: flex-start;
   align-items: center;
   gap: 14px 28px;
+}
+.hero-details {
+  margin-top: 24px;
+  color: rgba(255, 255, 255, 0.9);
+  line-height: 1.6;
+}
+.hero-details li + li {
+  margin-top: 6px;
 }
 .hero .arrow-link {
   color: #fff;
@@ -1686,8 +1742,12 @@ textarea:focus {
     cursor: grab;
     user-select: none;
   }
-  :is(.hl-track, .track).is-dragging,
-  :is(.hl-track, .track).is-dragging * {
+  .hero-track {
+    cursor: grab;
+    user-select: none;
+  }
+  :is(.hl-track, .track, .hero-track).is-dragging,
+  :is(.hl-track, .track, .hero-track).is-dragging * {
     cursor: grabbing;
   }
   .activity-page main {
@@ -2142,6 +2202,10 @@ textarea:focus {
   .hero {
     padding-top: calc(var(--nav-h) + clamp(40px, 7vh, 72px));
     padding-bottom: clamp(40px, 7vh, 72px);
+    padding-top: calc(var(--nav-h) + clamp(40px, 7svh, 72px));
+    padding-bottom: clamp(40px, 7svh, 72px);
+  }
+  .hero-slide {
     padding-top: calc(var(--nav-h) + clamp(40px, 7svh, 72px));
     padding-bottom: clamp(40px, 7svh, 72px);
   }

@@ -169,36 +169,125 @@
     <main id="contenido" tabindex="-1">
       <!-- PORTADA -->
       <section class="hero" id="inicio">
-        <div class="hero-text">
-          <p class="eyebrow rv">El mar se vive en primera persona</p>
-          <h1 class="grad rv" style="--d: 1">
-            Paseos en velero, clases de vela y salidas de pesca en Valparaíso
-          </h1>
-          <p class="lede rv" style="--d: 2">
-            Sal a navegar en velero por la bahía con patrón a bordo. Aprende a
-            maniobrar en sesiones de práctica privadas, o pasa una jornada de
-            pesca en alta bahía. Tú eliges la experiencia y nosotros te guiamos
-            en la aventura.
-          </p>
-          <p class="hero-links rv" style="--d: 3">
-            <a class="pill" href="#actividades">Elegir mi experiencia</a>
-          </p>
-        </div>
-        <div class="hero-media" id="heroMedia">
-          <video
-            class="hero-video"
-            autoplay
-            loop
-            muted
-            playsinline
-            disablepictureinpicture
-            disableremoteplayback
-            preload="auto"
-            poster="fotos/portada.webp"
-            aria-hidden="true"
+        <div
+          class="hero-track"
+          id="heroTrack"
+          tabindex="0"
+          aria-label="Portada de Valpo a Vela"
+        >
+          <article
+            class="hero-slide"
+            aria-label="1 de 3: Año nuevo en el mar 2027"
           >
-            <source src="videos/video-web.mp4" type="video/mp4" />
-          </video>
+            <video
+              class="hero-slide-bg"
+              autoplay
+              loop
+              muted
+              playsinline
+              preload="auto"
+              poster="fotos/capella-03.webp"
+              aria-hidden="true"
+            >
+              <source src="videos/año-nuevo.mp4" type="video/mp4" />
+            </video>
+            <div class="hero-text">
+              <p class="eyebrow">El mar se vive en primera persona</p>
+              <h2 class="grad">Recibe el Año Nuevo 2027 en el mar</h2>
+              <p class="lede">
+                Una noche privada a bordo del velero Capella, para recibir el
+                nuevo año con la bahía de Valparaíso y sus fuegos artificiales
+                como escenario.
+              </p>
+              <ul class="hero-details">
+                <li>
+                  <strong>· Zarpe:</strong> Muelle Prat (18:00 a 01:30
+                  hrs).
+                </li>
+                <li>
+                  <strong>· Capacidad:</strong> Hasta 6 pasajeros + 2 tripulantes.
+                </li>
+                <li>
+                  <strong>· Incluye:</strong> Brindis de medianoche y picoteo a
+                  bordo.
+                </li>
+              </ul>
+              <p class="hero-links">
+                <a class="pill" href="#contacto">Cotizar ahora</a>
+              </p>
+            </div>
+          </article>
+          <article class="hero-slide" aria-label="2 de 3: Valpo a Vela">
+            <div class="hero-text">
+              <p class="eyebrow rv">El mar se vive en primera persona</p>
+              <h1 class="grad rv" style="--d: 1">
+                Paseos en velero, clases de vela y salidas de pesca en
+                Valparaíso
+              </h1>
+              <p class="lede rv" style="--d: 2">
+                Sal a navegar en velero por la bahía con patrón a bordo. Aprende
+                a maniobrar en sesiones de práctica privadas, o pasa una jornada
+                de pesca en alta bahía. Tú eliges la experiencia y nosotros te
+                guiamos en la aventura.
+              </p>
+              <p class="hero-links rv" style="--d: 3">
+                <a class="pill" href="#actividades">Elegir mi experiencia</a>
+              </p>
+            </div>
+            <div class="hero-media" id="heroMedia">
+              <video
+                class="hero-video"
+                autoplay
+                loop
+                muted
+                playsinline
+                disablepictureinpicture
+                disableremoteplayback
+                preload="auto"
+                poster="fotos/portada.webp"
+                aria-hidden="true"
+              >
+                <source src="videos/video-web.mp4" type="video/mp4" />
+              </video>
+            </div>
+          </article>
+          <!-- EDITAR: anuncio próximas actividades -->
+          <article class="hero-slide" aria-label="3 de 3: Próximas actividades">
+            <img
+              class="hero-slide-bg"
+              src="fotos/ficha-06.webp"
+              alt=""
+              loading="lazy"
+              decoding="async"
+            />
+            <div class="hero-text">
+              <p class="eyebrow">El mar se vive en primera persona</p>
+              <h2 class="grad">Próximas actividades</h2>
+              <p class="lede">
+                Prácticas grupales y paseos en velero. Pronto publicaremos las
+                próximas fechas.
+              </p>
+              <p class="hero-links">
+                <a class="pill" href="#contacto">Consultar disponibilidad</a>
+              </p>
+            </div>
+          </article>
+        </div>
+        <div class="hero-controls hl-controls">
+          <div
+            class="hl-dots"
+            id="heroDots"
+            role="tablist"
+            aria-label="Elegir diapositiva"
+          ></div>
+          <button
+            class="hl-play is-paused"
+            id="heroPlay"
+            type="button"
+            aria-label="Iniciar reproducción automática"
+          >
+            <span></span>
+          </button>
         </div>
       </section>
 

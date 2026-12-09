@@ -395,6 +395,103 @@
     return stopMomentum;
   }
 
+  // ------------------------------------------------------------- slider portada
+  var heroTrack = $("#heroTrack");
+  var heroDotsWrap = $("#heroDots");
+  if (heroTrack && heroDotsWrap) {
+    var stopHeroMomentum = enableCarouselDrag(heroTrack);
+    var heroSlides = $$(".hero-slide", heroTrack);
+    var heroPositions = heroSlides.map(function (slide) {
+      return slide.offsetLeft - heroSlides[0].offsetLeft;
+    });
+    var heroIndex = 0;
+    var heroPlay = $("#heroPlay");
+    var heroPlaying = !reduceMotion && !window.matchMedia("(max-width: 860px), (pointer: coarse)").matches;
+    var heroVisible = !("IntersectionObserver" in window);
+    var heroTimer = null;
+    var heroTime = 6000;
+    heroTrack.style.setProperty("--hl-time", heroTime + "ms");
+    heroDotsWrap.style.setProperty("--hl-time", heroTime + "ms");
+    var heroDots = heroSlides.map(function (slide, i) {
+      var dot = document.createElement("button");
+      dot.type = "button";
+      dot.className = "hl-dot";
+      dot.setAttribute("role", "tab");
+      dot.setAttribute("aria-label", "Ir a la diapositiva " + (i + 1));
+      dot.setAttribute("aria-selected", i === 0 ? "true" : "false");
+      dot.appendChild(document.createElement("i"));
+      dot.addEventListener("click", function () { pauseHero(); goToHero(i); });
+      heroDotsWrap.appendChild(dot);
+      return dot;
+    });
+    function renderHeroDots() {
+      heroDots.forEach(function (dot, i) {
+        dot.classList.toggle("is-active", i === heroIndex);
+        dot.classList.toggle("is-playing", i === heroIndex && heroPlaying && heroVisible);
+        dot.setAttribute("aria-selected", i === heroIndex ? "true" : "false");
+        dot.style.setProperty("--hl-time", heroTime + "ms");
+      });
+      if (heroPlay) {
+        heroPlay.classList.toggle("is-paused", !heroPlaying);
+        heroPlay.setAttribute("aria-label", heroPlaying ? "Pausar reproducción automática" : "Iniciar reproducción automática");
+      }
+    }
+    function scheduleHero() {
+      clearTimeout(heroTimer);
+      if (!heroPlaying || !heroVisible || heroIsScrolling()) return;
+      heroTimer = setTimeout(function () { goToHero((heroIndex + 1) % heroSlides.length); }, heroTime);
+    }
+    function pauseHero() {
+      if (!heroPlaying) return;
+      heroPlaying = false;
+      scheduleHero();
+    }
+    function goToHero(index) {
+      stopHeroMomentum();
+      heroIndex = clamp(index, 0, heroSlides.length - 1);
+      heroTrack.scrollTo({ left: heroPositions[heroIndex], behavior: reduceMotion ? "auto" : "smooth" });
+      renderHeroDots();
+      scheduleHero();
+    }
+    var heroIsScrolling = observeCarouselScroll(heroTrack, function () {
+      clearTimeout(heroTimer);
+    }, function () {
+      var nearest = heroPositions.reduce(function (best, position, i) {
+        return Math.abs(position - heroTrack.scrollLeft) < Math.abs(heroPositions[best] - heroTrack.scrollLeft) ? i : best;
+      }, 0);
+      heroIndex = nearest;
+      renderHeroDots();
+      scheduleHero();
+    });
+    heroPlay.addEventListener("click", function () {
+      heroPlaying = !heroPlaying;
+      renderHeroDots();
+      scheduleHero();
+    });
+    ["pointerdown", "touchstart", "wheel"].forEach(function (eventName) {
+      heroTrack.addEventListener(eventName, pauseHero, { passive: true });
+    });
+    heroTrack.addEventListener("keydown", function (event) {
+      if (event.key === "ArrowRight") { event.preventDefault(); pauseHero(); goToHero(heroIndex + 1); }
+      if (event.key === "ArrowLeft") { event.preventDefault(); pauseHero(); goToHero(heroIndex - 1); }
+    });
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (entries) {
+        heroVisible = entries[0].isIntersecting;
+        renderHeroDots();
+        scheduleHero();
+      }, { threshold: 0.35 }).observe(heroTrack);
+    }
+    window.addEventListener("resize", function () {
+      heroPositions = heroSlides.map(function (slide) {
+        return slide.offsetLeft - heroSlides[0].offsetLeft;
+      });
+      if (!heroIsScrolling()) heroTrack.scrollLeft = heroPositions[heroIndex];
+    });
+    renderHeroDots();
+    scheduleHero();
+  }
+
   // ---------------------------------------------------------- carrusel de destacados
   var track = $("#hlTrack");
   var dotsWrap = $("#hlDots");
